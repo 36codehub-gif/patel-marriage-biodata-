@@ -1,1 +1,734 @@
 
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marar Patel Marriage Biodata Maker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+:root{
+ --primary:#7c173c;
+ --secondary:#b88a38;
+ --light:#fff8f0;
+ --dark:#30202a;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:'Hind',sans-serif;
+ background:#f4f1f2;
+ color:var(--dark);
+}
+
+header{
+ background:linear-gradient(120deg,#571027,#9c2850);
+ color:white;
+ text-align:center;
+ padding:28px 15px;
+}
+
+header h1{font-size:27px}
+header p{opacity:.9;margin-top:5px}
+
+.container{
+ max-width:1250px;
+ margin:25px auto;
+ padding:15px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:22px;
+}
+
+.panel{
+ background:white;
+ padding:22px;
+ border-radius:14px;
+ box-shadow:0 5px 25px #0000000c;
+}
+
+.panel h2{
+ color:var(--primary);
+ margin-bottom:18px;
+ font-size:21px;
+ border-bottom:2px solid #f0dce3;
+ padding-bottom:10px;
+}
+
+.section-title{
+ color:#9c2850;
+ margin:22px 0 12px;
+ font-size:17px;
+ font-weight:700;
+}
+
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+}
+
+.field{display:flex;flex-direction:column;gap:5px}
+
+.field.full{grid-column:1/-1}
+
+label{font-size:14px;font-weight:600}
+
+input,select,textarea{
+ width:100%;
+ padding:11px;
+ border:1px solid #ddd;
+ border-radius:7px;
+ font-family:inherit;
+ font-size:15px;
+ outline:none;
+ background:#fff;
+}
+
+input:focus,textarea:focus{
+ border-color:var(--primary);
+ box-shadow:0 0 0 2px #7c173c15;
+}
+
+input[type=file]{font-size:12px}
+
+textarea{resize:vertical;min-height:70px}
+
+button{
+ border:0;
+ border-radius:8px;
+ padding:12px 17px;
+ font-family:inherit;
+ font-size:15px;
+ font-weight:600;
+ cursor:pointer;
+}
+
+.primary{
+ background:var(--primary);
+ color:white;
+}
+
+.secondary{
+ background:#f2e6eb;
+ color:var(--primary);
+}
+
+.gold{
+ background:var(--secondary);
+ color:white;
+}
+
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:20px;
+}
+
+#preview{
+ background:white;
+ border:9px double #b88a38;
+ padding:24px;
+ position:relative;
+ min-height:800px;
+ color:#39232c;
+ overflow:hidden;
+}
+
+#preview:before{
+ content:"";
+ position:absolute;
+ inset:7px;
+ border:1px solid #e5c98c;
+ pointer-events:none;
+}
+
+.bio-content{position:relative;z-index:1}
+
+.om{
+ text-align:center;
+ font-size:24px;
+ color:#a37a32;
+ font-weight:700;
+}
+
+.bio-heading{
+ text-align:center;
+ margin:8px 0 18px;
+}
+
+.bio-heading h2{
+ font-size:23px;
+ color:#7c173c;
+}
+
+.bio-heading h3{
+ font-size:16px;
+ color:#a37a32;
+}
+
+.photo-wrap{
+ width:125px;
+ height:145px;
+ border:3px solid #b88a38;
+ padding:3px;
+ margin:0 auto 15px;
+ background:#fff;
+}
+
+.photo-wrap img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.bio-name{
+ text-align:center;
+ font-size:22px;
+ color:#7c173c;
+ font-weight:700;
+ margin-bottom:15px;
+}
+
+.bio-section{margin:15px 0}
+
+.bio-section h3{
+ background:#7c173c;
+ color:white;
+ padding:6px 12px;
+ font-size:16px;
+ margin-bottom:8px;
+ border-radius:3px;
+}
+
+.bio-table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:14px;
+}
+
+.bio-table td{
+ padding:6px 5px;
+ border-bottom:1px solid #eadfe2;
+ vertical-align:top;
+ overflow-wrap:anywhere;
+}
+
+.bio-table td:first-child{
+ width:37%;
+ font-weight:600;
+ color:#74324a;
+}
+
+.bio-footer{
+ text-align:center;
+ margin-top:20px;
+ border-top:1px solid #d7b879;
+ padding-top:12px;
+ color:#8a6330;
+ font-weight:600;
+ font-size:14px;
+}
+
+.creator{
+ text-align:center;
+ padding:25px;
+ background:#301321;
+ color:white;
+ margin-top:25px;
+}
+
+.creator a{
+ color:#f3c875;
+ text-decoration:none;
+ font-weight:700;
+}
+
+.creator a:hover{text-decoration:underline}
+
+.hint{
+ font-size:12px;
+ color:#777;
+ margin-top:5px;
+}
+
+@media(max-width:850px){
+ .container{grid-template-columns:1fr}
+}
+
+@media(max-width:480px){
+ header h1{font-size:21px}
+ .panel{padding:15px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ #preview{padding:17px}
+ .bio-table{font-size:12px}
+ .actions button{flex:1}
+}
+
+@media print{
+ body{background:white}
+ header,.panel,.creator,.actions{display:none!important}
+ .container{display:block;margin:0;padding:0}
+ #preview{border:8px double #b88a38}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>🕉️ मरार पटेल समाज</h1>
+ <p>युवक / युवती विवाह परिचय पत्र जनरेटर</p>
+ <p>अपनी जानकारी भरें • फोटो लगाएं • JPG / PDF डाउनलोड करें</p>
+</header>
+
+<div class="container">
+
+<!-- FORM -->
+<div class="panel">
+
+<h2>✦ बायोडाटा की जानकारी भरें</h2>
+
+<div class="form-grid">
+
+<div class="field full">
+<label>समाज / घटक का नाम</label>
+<input id="community" value="मरार पटेल समाज">
+</div>
+
+<div class="field">
+<label>परिचय का प्रकार</label>
+<select id="gender">
+<option>युवती</option>
+<option>युवक</option>
+</select>
+</div>
+
+<div class="field">
+<label>घटक का नाम</label>
+<input id="subCommunity" value="कोसरिया पटेल">
+</div>
+
+<div class="field full">
+<label>नाम</label>
+<input id="name" value="चमेली पटेल">
+</div>
+
+<div class="field">
+<label>जन्म तिथि</label>
+<input id="dob" type="date" value="1999-06-20">
+</div>
+
+<div class="field">
+<label>शिक्षा</label>
+<input id="education" value="एम.कॉम.">
+</div>
+
+<div class="field">
+<label>ऊंचाई</label>
+<input id="height" value="5 फीट 3 इंच">
+</div>
+
+<div class="field">
+<label>रंग</label>
+<input id="color" value="गोरी">
+</div>
+
+<div class="field">
+<label>गोत्र</label>
+<input id="gotra" value="कुर्बुरिहा">
+</div>
+
+<div class="field">
+<label>व्यवसाय</label>
+<input id="occupation" value="कृषि">
+</div>
+
+<div class="field full">
+<label>प्रोफाइल फोटो</label>
+<input type="file" id="photo" accept="image/*">
+<div class="hint">JPG, PNG फोटो अपलोड करें।</div>
+</div>
+
+<div class="field">
+<label>पिता का नाम</label>
+<input id="father" value="देवसिंह पटेल">
+</div>
+
+<div class="field">
+<label>माता का नाम</label>
+<input id="mother" value="कुंती बाई पटेल">
+</div>
+
+<div class="field full">
+<label>परिवार के सदस्यों की जानकारी</label>
+<textarea id="family">स्वयं, 1 बड़ी बहन (विवाहित), 1 भाई, 1 छोटी बहन, माता, पिता एवं दादी</textarea>
+</div>
+
+<div class="field">
+<label>परिवार में कुल सदस्य</label>
+<input id="members" type="number" value="7">
+</div>
+
+<div class="field">
+<label>मूल निवास / राज</label>
+<input id="raj" value="कौड़ियां राज">
+</div>
+
+<div class="field">
+<label>ग्राम</label>
+<input id="village" value="नवागांव (कला)">
+</div>
+
+<div class="field">
+<label>पोस्ट</label>
+<input id="post" value="भुरकोनी">
+</div>
+
+<div class="field">
+<label>थाना</label>
+<input id="police" value="तेंदुकोना">
+</div>
+
+<div class="field">
+<label>तहसील</label>
+<input id="tehsil" value="पिथोरा">
+</div>
+
+<div class="field">
+<label>जिला</label>
+<input id="district" value="महासमुंद">
+</div>
+
+<div class="field">
+<label>राज्य</label>
+<input id="state" value="छत्तीसगढ़">
+</div>
+
+<div class="field">
+<label>संपर्क नंबर 1</label>
+<input id="phone1" value="6264672889" type="tel">
+</div>
+
+<div class="field">
+<label>संपर्क नंबर 2</label>
+<input id="phone2" value="7000825462" type="tel">
+</div>
+
+<div class="field full">
+<label>अतिरिक्त जानकारी (वैकल्पिक)</label>
+<textarea id="extra" placeholder="अपनी अन्य जानकारी यहां लिखें..."></textarea>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="primary" onclick="updatePreview()">↻ Preview अपडेट</button>
+<button class="secondary" onclick="resetForm()">Reset</button>
+</div>
+
+</div>
+
+<!-- PREVIEW -->
+<div class="panel">
+
+<h2>✦ Live Biodata Preview</h2>
+
+<div id="preview">
+<div class="bio-content">
+
+<div class="om">🕉️ श्री गणेशाय नमः 🕉️</div>
+
+<div class="bio-heading">
+<h2 id="pCommunity">मरार पटेल समाज</h2>
+<h3>🌸 युवक / युवती परिचय 🌸</h3>
+</div>
+
+<div class="photo-wrap">
+<img id="pPhoto" alt="Profile Photo" src="https://placehold.co/300x400/f9edf1/7c173c?text=PHOTO">
+</div>
+
+<div class="bio-name" id="pName">चमेली पटेल</div>
+
+<div class="bio-section">
+<h3>🌺 व्यक्तिगत जानकारी</h3>
+<table class="bio-table">
+<tbody id="personalRows"></tbody>
+</table>
+</div>
+
+<div class="bio-section">
+<h3>🌼 परिवार की जानकारी</h3>
+<table class="bio-table">
+<tbody id="familyRows"></tbody>
+</table>
+</div>
+
+<div class="bio-section">
+<h3>🌼 निवास स्थान</h3>
+<table class="bio-table">
+<tbody id="addressRows"></tbody>
+</table>
+</div>
+
+<div class="bio-section">
+<h3>🌼 संपर्क सूत्र</h3>
+<table class="bio-table">
+<tbody id="contactRows"></tbody>
+</table>
+</div>
+
+<div class="bio-section" id="extraSection" style="display:none">
+<h3>🌼 अन्य जानकारी</h3>
+<table class="bio-table">
+<tbody id="extraRows"></tbody>
+</table>
+</div>
+
+<div class="bio-footer">
+🌺 शुभ विवाह 🌺<br>
+आपका स्नेह एवं आशीर्वाद अपेक्षित है।
+</div>
+
+</div>
+</div>
+
+<div class="actions">
+<button class="gold" onclick="downloadJPG()">⬇ Download JPG</button>
+<button class="primary" onclick="downloadPDF()">⬇ Download PDF</button>
+<button class="secondary" onclick="window.print()">🖨 Print</button>
+</div>
+
+<p class="hint">डाउनलोड से पहले फोटो और सभी जानकारियां जांच लें।</p>
+
+</div>
+</div>
+
+<footer class="creator">
+<p>Designed & Developed with ❤️ by</p>
+<a href="https://nilkanth-portfolio-one.vercel.app/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAV6mPVleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp1Dwx_1rvfnL0BlL_DdbPllmS7hIAIIvR9RwOUtA06vNGfimlq30zFWtqOSx_aem_BgO46IsK2AXfkfnYiLP0QA"
+target="_blank" rel="noopener noreferrer">
+Nilkanth Patel | Software Engineer
+</a>
+<p style="font-size:12px;margin-top:9px">
+© 2026 All Rights Reserved.
+</p>
+</footer>
+
+<script>
+
+const fields = [
+"community","subCommunity","gender","name","dob","education",
+"height","color","gotra","occupation","father","mother",
+"family","members","raj","village","post","police",
+"tehsil","district","state","phone1","phone2","extra"
+];
+
+let photoData = "";
+
+function value(id){
+ return document.getElementById(id).value.trim();
+}
+
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g, c => ({
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
+ })[c]);
+}
+
+function row(label,val){
+ if(!val) return "";
+ return `<tr><td>${escapeHTML(label)}</td><td>${escapeHTML(val)}</td></tr>`;
+}
+
+function formatDate(date){
+ if(!date) return "";
+ const [y,m,d]=date.split("-");
+ return `${d}/${m}/${y}`;
+}
+
+function updatePreview(){
+
+ document.getElementById("pCommunity").textContent =
+ value("community") || "मरार पटेल समाज";
+
+ document.getElementById("pName").textContent =
+ value("name") || "नाम यहां दिखाई देगा";
+
+ document.getElementById("personalRows").innerHTML =
+ row("घटक का नाम",value("subCommunity"))+
+ row("जन्म तिथि",formatDate(value("dob")))+
+ row("शिक्षा",value("education"))+
+ row("ऊंचाई",value("height"))+
+ row("रंग",value("color"))+
+ row("गोत्र",value("gotra"))+
+ row("व्यवसाय",value("occupation"));
+
+ document.getElementById("familyRows").innerHTML =
+ row("पिता",value("father"))+
+ row("माता",value("mother"))+
+ row("कुल सदस्य",value("members"))+
+ row("परिवार का विवरण",value("family"));
+
+ document.getElementById("addressRows").innerHTML =
+ row("ग्राम",value("village"))+
+ row("पोस्ट",value("post"))+
+ row("थाना",value("police"))+
+ row("तहसील",value("tehsil"))+
+ row("जिला",value("district"))+
+ row("राज्य",value("state"))+
+ row("राज",value("raj"));
+
+ document.getElementById("contactRows").innerHTML =
+ row("मोबाइल नंबर 1",value("phone1"))+
+ row("मोबाइल नंबर 2",value("phone2"));
+
+ const extra=value("extra");
+ document.getElementById("extraSection").style.display =
+ extra ? "block":"none";
+
+ document.getElementById("extraRows").innerHTML =
+ row("अन्य जानकारी",extra);
+
+ document.querySelector(".bio-heading h3").textContent =
+ "🌸 "+value("gender")+" परिचय 🌸";
+
+}
+
+document.getElementById("photo").addEventListener("change",function(e){
+
+ const file=e.target.files[0];
+ if(!file) return;
+
+ if(!file.type.startsWith("image/")){
+ alert("कृपया सही फोटो चुनें।");
+ return;
+ }
+
+ if(file.size>8*1024*1024){
+ alert("फोटो का आकार 8 MB से कम रखें।");
+ this.value="";
+ return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=function(event){
+ photoData=event.target.result;
+ document.getElementById("pPhoto").src=photoData;
+ };
+
+ reader.readAsDataURL(file);
+
+});
+
+fields.forEach(id=>{
+ document.getElementById(id).addEventListener("input",updatePreview);
+ document.getElementById(id).addEventListener("change",updatePreview);
+});
+
+function waitForImage(){
+ const img=document.getElementById("pPhoto");
+ if(img.complete && img.naturalWidth>0) return Promise.resolve();
+ return new Promise((resolve,reject)=>{
+ img.onload=resolve;
+ img.onerror=()=>reject(new Error("फोटो लोड नहीं हो पाई"));
+ });
+}
+
+async function capturePreview(){
+
+ updatePreview();
+ await waitForImage();
+
+ const element=document.getElementById("preview");
+
+ return await html2canvas(element,{
+ scale:2,
+ useCORS:true,
+ backgroundColor:"#ffffff",
+ logging:false
+ });
+}
+
+async function downloadJPG(){
+
+ try{
+ const canvas=await capturePreview();
+ const link=document.createElement("a");
+
+ link.download=(value("name")||"Marriage-Biodata")+".jpg";
+ link.href=canvas.toDataURL("image/jpeg",0.95);
+ link.click();
+
+ }catch(error){
+ alert("JPG डाउनलोड नहीं हो पाया। कृपया दोबारा प्रयास करें।");
+ console.error(error);
+ }
+
+}
+
+async function downloadPDF(){
+
+ try{
+ const canvas=await capturePreview();
+ const image=canvas.toDataURL("image/jpeg",0.95);
+
+ const {jsPDF}=window.jspdf;
+
+ const pdf=new jsPDF({
+ orientation:"portrait",
+ unit:"mm",
+ format:"a4"
+ });
+
+ const width=210;
+ const height=canvas.height*width/canvas.width;
+
+ pdf.addImage(image,"JPEG",0,0,width,height);
+ pdf.save((value("name")||"Marriage-Biodata")+".pdf");
+
+ }catch(error){
+ alert("PDF डाउनलोड नहीं हो पाया। कृपया दोबारा प्रयास करें।");
+ console.error(error);
+ }
+
+}
+
+function resetForm(){
+
+ if(!confirm("क्या आप सभी जानकारियां रीसेट करना चाहते हैं?")) return;
+
+ fields.forEach(id=>{
+ document.getElementById(id).value="";
+ });
+
+ document.getElementById("photo").value="";
+ photoData="";
+
+ document.getElementById("pPhoto").src=
+ "https://placehold.co/300x400/f9edf1/7c173c?text=PHOTO";
+
+ updatePreview();
+
+}
+
+updatePreview();
+
+</script>
+
+</body>
+</html>
